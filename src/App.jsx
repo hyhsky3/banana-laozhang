@@ -3,11 +3,11 @@ import { generateImage } from './services/api';
 import GenerationForm from './components/GenerationForm';
 import SettingsPanel from './components/SettingsPanel';
 import ImageDisplay from './components/ImageDisplay';
-import PasswordProtection from './components/PasswordProtection';
+
 import { Zap } from 'lucide-react';
 
 function App() {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+
     const [prompt, setPrompt] = useState('');
     const [images, setImages] = useState([]); // [{id, data, mimeType, preview}]
     const [config, setConfig] = useState({
@@ -66,10 +66,7 @@ function App() {
         }
     };
 
-    // Show password protection if not authenticated
-    if (!isAuthenticated) {
-        return <PasswordProtection onAuthenticated={() => setIsAuthenticated(true)} />;
-    }
+
 
     return (
         <div className="min-h-screen bg-dark-900 text-white font-sans selection:bg-brand-500/30">
