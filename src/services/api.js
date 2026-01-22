@@ -1,5 +1,6 @@
 import axios from 'axios';
 
+// API configuration from environment variables
 const API_KEY = import.meta.env.VITE_API_KEY;
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://api.laozhang.ai/v1beta/models/gemini-3-pro-image-preview:generateContent';
 
