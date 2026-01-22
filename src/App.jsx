@@ -80,7 +80,7 @@ function App() {
                 <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px]" />
             </div>
 
-            <div className="relative z-10 container mx-auto px-4 py-8 max-w-6xl h-screen flex flex-col">
+            <div className="relative z-10 container mx-auto px-4 py-6 md:py-8 max-w-6xl min-h-screen flex flex-col">
                 {/* Header */}
                 <header className="flex items-center gap-3 mb-8">
                     <div className="w-10 h-10 bg-gradient-to-br from-brand-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/20">
@@ -93,10 +93,10 @@ function App() {
                 </header>
 
                 {/* Main Content */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1 min-h-0">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 flex-1">
 
                     {/* Left Panel: Controls */}
-                    <div className="lg:col-span-4 flex flex-col gap-6 overflow-y-auto pr-2 pb-4">
+                    <div className="lg:col-span-4 flex flex-col gap-4 md:gap-6 order-1 lg:order-1">
                         <GenerationForm
                             prompt={prompt}
                             setPrompt={setPrompt}
@@ -113,7 +113,7 @@ function App() {
                     </div>
 
                     {/* Right Panel: Display */}
-                    <div className="lg:col-span-8 h-full min-h-[500px]">
+                    <div className="lg:col-span-8 min-h-[300px] md:min-h-[400px] lg:min-h-[500px] order-2 lg:order-2">
                         <ImageDisplay
                             imageUrl={resultImage}
                             loading={loading}
