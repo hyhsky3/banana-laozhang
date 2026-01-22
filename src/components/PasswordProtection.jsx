@@ -7,8 +7,8 @@ const PasswordProtection = ({ onAuthenticated }) => {
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
 
-    // 从环境变量获取密码，默认为 'banana'
-    const correctPassword = import.meta.env.VITE_APP_PASSWORD || 'banana';
+    // 从环境变量获取密码（必须在 Cloudflare/Netlify/Vercel 中配置 VITE_APP_PASSWORD）
+    const correctPassword = import.meta.env.VITE_APP_PASSWORD;
 
     const handleSubmit = async (e) => {
         e.preventDefault();

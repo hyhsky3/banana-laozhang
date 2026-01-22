@@ -10,7 +10,7 @@
 *   **Content-Type**: `application/json`
 
 > [!IMPORTANT]
-> 您的 API Key 是：`sk-bB1h1pr5VaHEJidA500bDfAeE63b407881B1Dd4557DcC332`。请妥善保管。
+> 您的 API Key 请从老张平台获取，格式为 `sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`。请妥善保管，不要泄露。
 
 ---
 
@@ -57,7 +57,7 @@ API 采用分块（Parts）结构，支持文本提示词和图像 base64 数据
 ### A. Curl (命令行)
 ```bash
 curl https://api.laozhang.ai/v1beta/models/gemini-3-pro-image-preview:generateContent \
-  -H "Authorization: Bearer sk-bB1h1pr5VaHEJidA500bDfAeE63b407881B1Dd4557DcC332" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{"parts": [{"text": "A tech-style digital banana"}]}],
@@ -73,7 +73,7 @@ curl https://api.laozhang.ai/v1beta/models/gemini-3-pro-image-preview:generateCo
 import requests
 import json
 
-api_key = "sk-bB1h1pr5VaHEJidA500bDfAeE63b407881B1Dd4557DcC332"
+api_key = "YOUR_API_KEY"  # 替换为你的实际 API Key
 url = "https://api.laozhang.ai/v1beta/models/gemini-3-pro-image-preview:generateContent"
 
 headers = {
@@ -103,7 +103,7 @@ const axios = require('axios');
 
 async function generateImage() {
   const url = 'https://api.laozhang.ai/v1beta/models/gemini-3-pro-image-preview:generateContent';
-  const apiKey = 'sk-bB1h1pr5VaHEJidA500bDfAeE63b407881B1Dd4557DcC332';
+  const apiKey = 'YOUR_API_KEY';  // 替换为你的实际 API Key
 
   const payload = {
     contents: [{ parts: [{ text: "A futuristic city" }] }],
@@ -136,3 +136,8 @@ generateImage();
 成功请求后，API 会返回包含图像数据的 JSON。图像数据位于：
 `data.candidates[0].content.parts[...].inlineData.data`
 该数据为标准 Base64 格式，您可以直接将其用于 `<img>` 标签的 `src`。
+⚠️ 部署注意事项
+在 Netlify/Vercel/Cloudflare 等平台部署时，请记得在环境变量设置中添加：
+变量名	值
+VITE_API_KEY	你的实际 API 密钥
+VITE_API_BASE_URL	https://api.laozhang.ai/v1beta/models/gemini-3-pro-image-preview:generateContent
