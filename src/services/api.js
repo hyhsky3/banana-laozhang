@@ -49,14 +49,26 @@ export const generateImage = async (prompt, images = [], config = {}) => {
 
         // Parse response
         const candidate = response.data.candidates?.[0];
-        if (!candidate) throw new Error("No candidates returned");
+        if (!candidate) throw new Error("API 服务未返回结果");
+
+        // Handle cases where content is blocked or empty (e.g. SAFETY)
+        // 关键修复：防止因 content 为 null 导致的崩溃
+        if (!candidate.content || !candidate.content.parts) {
+            console.warn("API Candidate Issue:", candidate);
+            if (candidate.finishReason === 'SAFETY') {
+                throw new Error("生成的图像被安全过滤器拦截，请尝试修改提示词");
+            }
+            throw new Error(`生成失败: ${candidate.finishReason || '数据不完整'}`);
+        }
 
         const imagePart = candidate.content.parts.find(p => p.inlineData);
-        if (!imagePart) throw new Error("No image data in response");
+        if (!imagePart) throw new Error("API 返回的数据中没有包含图像");
 
         return imagePart.inlineData.data; // Returns base64 string
     } catch (error) {
-        console.error("API Error:", error.response?.data || error.message);
-        throw error;
+        console.error("API Error:", error);
+        // 提取更友好的错误信息
+        const message = error.response?.data?.error?.message || error.message || "请求失败";
+        throw new Error(message);
     }
 };
